@@ -1,0 +1,29 @@
+{
+  "name": "Cat.q · Code Fauna",
+  "short_name": "Cat.q",
+  "description": "Computação quântica do começo, num jogo gratuito.",
+  "lang": "pt-BR",
+  "start_url": "/cat-q/",
+  "scope": "/cat-q/",
+  "display": "standalone",
+  "background_color": "#f3efe7",
+  "theme_color": "#1d1b26",
+  "icons": [
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
