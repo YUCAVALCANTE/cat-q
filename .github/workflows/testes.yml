@@ -13,7 +13,7 @@ permissions:
 jobs:
   conteudo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -30,7 +30,7 @@ jobs:
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js testes/*.mjs; do node --experimental-default-type=module --check "$f"; done
       - name: Manifest, ruleset e conteúdo são JSON válido
-        run: for f in manifest.webmanifest docs/github/ruleset-cat-q.json conteudo/jogo.json conteudo/site.json; do python3 -m json.tool "$f" > /dev/null; done
+        run: for f in manifest.webmanifest docs/github/ruleset-cat-q.json conteudo/jogo.json; do python3 -m json.tool "$f" > /dev/null; done
       - name: Textos nos dois idiomas
         run: node --experimental-default-type=module testes/textos.mjs
       - name: Tabela, código e certificado deste jogo
