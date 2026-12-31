@@ -68,7 +68,7 @@ const T = {
     quemCat: 'Cat',
     quemCoruja: 'Professora Coruja',
     quemLagartixa: 'Lagartixa',
-    nivelNome1: 'Primeira medida', nivelNome2: 'Moeda honesta', nivelNome3: 'Mão na porta', nivelNome4: 'Ouvido no eco', nivelNome5: 'Guia de pares', nivelNome6: 'Leitura de padrões', nivelNome7: 'Guia do observatório',
+    nivelNome1: 'Primeira medida', nivelNome2: 'Moeda honesta', nivelNome3: 'Mão na porta', nivelNome4: 'Ouvido no eco', nivelNome5: 'Guia de pares', nivelNome6: 'Leitura de padrões', nivelNome7: 'Guia do observatório', nivelNome8: 'Mestre da interferência', nivelNome9: 'Voz do observatório', nivelNome10: 'Lenda das listras',
   },
   en: {
     tentarDeNovo: 'Try again',
@@ -106,7 +106,7 @@ const T = {
     quemCoruja: 'Professor Owl',
     quemLagartixa: 'Gecko',
     treineAntes: 'Try the bench before checking.',
-    nivelNome1: 'First measurement', nivelNome2: 'Fair coin', nivelNome3: 'Hand on the gate', nivelNome4: 'Ear for echoes', nivelNome5: 'Guide to pairs', nivelNome6: 'Pattern reader', nivelNome7: 'Observatory guide',
+    nivelNome1: 'First measurement', nivelNome2: 'Fair coin', nivelNome3: 'Hand on the gate', nivelNome4: 'Ear for echoes', nivelNome5: 'Guide to pairs', nivelNome6: 'Pattern reader', nivelNome7: 'Observatory guide', nivelNome8: 'Interference master', nivelNome9: 'Voice of the observatory', nivelNome10: 'Legend of the stripes',
   },
 };
 
