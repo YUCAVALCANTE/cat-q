@@ -175,3 +175,7 @@ dialog { border: 7px solid var(--tinta); border-radius: 46px 14px 46px 14px; bac
 /* a gata pisa na linha; o papel do Python fecha entre dois furos; no celular o texto do acerto começa abaixo dela */
 .cc-bicho .cat-viva, .cc-bicho .cc-fixa { translate: 0 5.6%; } .of-fita { background-repeat: no-repeat space, no-repeat space, repeat; } .mundo-topo { margin-top: -3.2rem; } .pf-caminhos legend { text-wrap: balance; }
 @media (max-width: 720px) { .retorno:has(.ret-cat) > p:not(.retorno-tit), .retorno:has(.ret-cat) > div { clear: right; } .retorno:has(.ret-cat) .retorno-tit { min-height: 62px; display: flex; align-items: center; gap: .4rem; } }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

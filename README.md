@@ -15,7 +15,7 @@ Jogo gratuito e bilíngue (PT/EN) para aprender **computação quântica do zero
 - **Bancada**: preveja, escolha a configuração, rode e compare (Grover, período, ruído, correção de erros).
 - **Python** no navegador (Pyodide), com uma versão pequena do Qiskit: os mesmos nomes, só a parte que as missões usam. O arquivo baixado roda no Qiskit de verdade.
 - **Manchete**: reescrever uma notícia com o que a fonte sustenta.
-- **Oficina livre**, certificado, revisão espaçada, "Já sei um pouco" e conta opcional.
+- **Oficina livre**, certificado, revisão espaçada, "Já sei um pouco" e conta.
 - As listras são largas e paradas, e um botão no topo troca tudo por cores lisas.
 
 O jogo é um **simulador**: nenhuma missão roda num computador quântico. As contas são conferidas com o Qiskit a cada mudança.
