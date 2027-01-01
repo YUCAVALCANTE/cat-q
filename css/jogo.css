@@ -192,3 +192,11 @@ dialog { border: 7px solid var(--tinta); border-radius: 46px 14px 46px 14px; bac
 .cat-viva { cursor: pointer; }
 .sala { position: relative; } .sala:has(> .marco-anda) { z-index: 4; }
 .marco-anda { position: absolute; z-index: 5; pointer-events: none; right: 0; bottom: 34%; width: 70px; } .marco-anda img { display: block; width: 100%; height: auto; }
+
+/* conquista nova: o padrão aparece em dois lugares, em dúvida, e fica em um só; uma vez só */
+.novas li > :first-child { animation: padrao-decide 0.95s linear 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes padrao-decide { 0%, 14% { opacity: .45; transform: translateX(-26px); } 15%, 29% { opacity: .45; transform: translateX(26px); } 30%, 44% { opacity: .6; transform: translateX(-16px); } 45%, 59% { opacity: .6; transform: translateX(16px); } 60% { opacity: 1; transform: scale(1.14); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
