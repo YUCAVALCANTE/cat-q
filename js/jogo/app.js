@@ -5,6 +5,8 @@ import { h, rico, fala, anunciar, limpar, rodape, cena, bicho, img, definirListr
 import * as E from './estado.js';
 import { catViva } from './mascote.js';
 import { icone } from './icones.js';
+import { ligarSons, vozLigada, vozDoBicho } from './sons.js';
+import { andarNoMapa } from './caminho.js';
 import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
@@ -22,9 +24,19 @@ const raiz = document.getElementById('app');
 const topo = document.getElementById('topo');
 let C = null;
 
+// clicar no bicho, em qualquer tela: ele dá um pulinho e fala
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.cat-viva');
+  if (!b) return;
+  if (!document.documentElement.classList.contains('sem-movimento')) b.animate?.([{ transform: 'translateY(0)' }, { transform: 'translateY(-7%)' }, { transform: 'translateY(0)' }], { duration: 420, easing: 'ease-out', composite: 'add' });
+  vozDoBicho();
+});
+
+const viajante = () => h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, img('cat', 640, 640)); // quem anda pelo mapa até o mundo da vez
 // ---------- ajustes visuais ----------
 function aplicarAjustes() {
   const a = E.estado().ajustes;
+  ligarSons(a.sons !== false, a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('contraste', !!a.contraste);
   definirListras(a.listras !== false);
@@ -38,8 +50,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const alternar = (chave, rot, desc) => {
     const id = `aj-${chave}`;
-    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { E.ajustar(chave, c.checked); aplicarAjustes(); } });
-    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : a[chave] !== false && !!a[chave];
+    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { if (chave === 'sons') E.ajustar('somBicho', vozLigada()); E.ajustar(chave, c.checked); aplicarAjustes(); if (chave === 'somBicho') vozDoBicho(); } });
+    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
   let confirmar = false;
@@ -51,7 +63,7 @@ function abrirAjustes() {
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'aj-idioma' }, ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => { trocarIdioma(l); fechar(); } }, l === 'pt' ? 'Português' : 'English')))),
-    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', t('sons')), alternar('listras', t('listras'), t('listrasTx')),
+    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', L('Sons do jogo', 'Game sounds')), alternar('somBicho', L('Som do bicho', 'Animal sounds')), alternar('listras', t('listras'), t('listrasTx')),
     alternar('metricas', t('metricas'), t('metricasTx')), h('hr'), apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
@@ -90,6 +102,8 @@ function telaInicio() {
       h('p', { class: 'acoes' }, h('a', { class: 'btn tinta grande', href: destino[0] }, destino[1])),
       novo ? h('p', { class: 'small' }, t('primeiraVez'), ' ', h('a', { href: '#/diagnostico' }, t('jaSei')), '. ', t('avisoListras')) : null), vivo.el));
   limpar(raiz).append(h('div', { class: 'inicio' }, entrada, planta(), totalFeitas(C) ? placar() : null, prateleira(), rodape()));
+  const vez = proximaMissao(C);
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('[data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(vez ? C.missoes[vez].mundo : ''), { olha: 0 });
 }
 
 function planta() {
@@ -101,7 +115,7 @@ function planta() {
       const corpo = [cena(m.numero, aqui ? 'pronto' : estado), aqui ? h('span', { class: 'sala-aqui' }, img('retrato-cat', 240, 240), comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null,
         h('span', { class: 'sala-nome' }, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`), h('span', { class: 'sala-tema' }, tx(m.tema)),
           h('span', { class: 'sala-listras', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`))];
-      return h('li', { class: `sala ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'sala-in' }, corpo));
+      return h('li', { class: `sala ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'sala-in' }, corpo), aqui ? viajante() : null);
     }))));
   return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' }, h('div', { class: 'mapa-tit' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', {}, t('estanteTx'))),
     h('div', { class: 'planta' }, h('ol', { class: 'alas' }, C.atos.map((_, i) => ala(i + 1))),
